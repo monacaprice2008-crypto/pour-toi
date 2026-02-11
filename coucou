@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Maxime 💘</title>
+
+<style>
+body {
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    background: white;
+    padding: 26px;
+    border-radius: 22px;
+    text-align: center;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+}
+
+.photo {
+    width: 100%;
+    border-radius: 18px;
+    margin: 15px 0;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+}
+
+#message {
+    margin: 15px 0;
+    color: #ff4d6d;
+    font-weight: bold;
+    min-height: 26px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+button {
+    flex: 1;
+    margin: 0 8px;
+    padding: 16px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #e0e0e0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Maxime 💌</h1>
+    <p>Maxime, est-ce que tu veux être mon Valentin ? 💖</p>
+
+    <!-- PHOTO -->
+    <img src="photo.jpg" alt="Nous deux" class="photo">
+
+    <div id="message"></div>
+
+    <div class="buttons">
+        <button id="yes" onclick="yes()">Oui 💘</button>
+        <button id="no" onclick="noClick()">Non 🙃</button>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let noClicks = 0;
+let yesScale = 1;
+let musicStarted = false;
+
+const phrases = [
+    "Maxime… regarde cette photo 😢",
+    "C’est quand même nous 🥺",
+    "Impossible de dire non 😭",
+    "On est trop beaux 🥰",
+    "Avoue que t’hésites 😏",
+    "Le oui te va bien 💘",
+    "Ok là c’est évident 😈"
+];
+
+function vibrate() {
+    if (navigator.vibrate) navigator.vibrate(60);
+}
+
+function startMusic() {
+    if (!musicStarted) {
+        document.getElementById("music").play();
+        musicStarted = true;
+    }
+}
+
+function noClick() {
+    startMusic();
+    vibrate();
+
+    const message = document.getElementById("message");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+
+    message.textContent = phrases[noClicks] || "Le Non disparaît… 👀";
+
+    noBtn.style.transform = `scale(${Math.max(0.15, 1 - noClicks * 0.18)})`;
+    yesScale += 0.18;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    noClicks++;
+    if (noClicks > phrases.length + 1) noBtn.style.display = "none";
+}
+
+function yes() {
+    startMusic();
+    document.body.innerHTML = `
+    <style>
+    @keyframes jump {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-30px); }
+        100% { transform: translateY(0); }
+    }
+    .cat { font-size: 40px; animation: jump 1s infinite; margin: 5px; }
+    </style>
+
+    <div style="
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        font-family:-apple-system,Arial;
+        text-align:center;
+        padding:20px;
+    ">
+        <div>
+            <h1 style="color:white;">
+                Maxime ❤️<br><br>
+                Depuis ce moment sur la photo,<br>
+                j’ai su que c’était toi.<br><br>
+                Merci d’avoir dit oui 💘<br>
+                J’ai hâte de vivre cette Saint-Valentin avec toi 🥰
+            </h1>
+            <div>
+                <span class="cat">🐱</span>
+                <span class="cat">🐱</span>
+                <span class="cat">🐱</span>
+                <span class="cat">🐱</span>
+                <span class="cat">🐱</span>
+            </div>
+        </div>
+    </div>`;
+}
+</script>
